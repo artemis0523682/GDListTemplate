@@ -1,27 +1,233 @@
-[
-    "amethyst",
-    "level_easy",
-    "hardest_clubstep",
-    "tidal_wave",
-    "acheron",
-    "thinking_space_ii",
-    "modern_monochrome",
-    "tod",
-    "star_victims",
-    "silent_clubstep",
-    "society",
-    "nine_circles",
-    "shardscapes",
-    "toe_v",
-    "amethyst_wave",
-    "solar_flare_v",
-    "fire",
-    "flow",
-    "escape_room",
-    "the_tidal_tower",
-    "speed_of_light",
-    "gold_temple",
-    "mc",
-    "final_fantasy",
-    "wild_west"
-]
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRKOREA Demon List</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f4f5f7;
+            color: #111111;
+            padding: 30px 16px;
+        }
+        .header {
+            max-width: 960px;
+            margin: 0 auto 24px auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #111111;
+        }
+        .search-box {
+            padding: 10px 14px;
+            font-size: 15px;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            width: 260px;
+            background: #ffffff;
+        }
+        .list-container {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .level-card {
+            background-color: #ffffff;
+            border: 1px solid #d0d7de;
+            border-radius: 6px;
+            padding: 28px 32px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+        .level-title {
+            font-size: 32px;
+            font-weight: 500;
+            color: #000000;
+            margin-bottom: 22px;
+            line-height: 1.3;
+            word-break: keep-all;
+        }
+        .level-body {
+            display: flex;
+            gap: 28px;
+            align-items: stretch;
+        }
+        .thumbnail-link {
+            flex: 0 0 64%;
+            max-width: 64%;
+            display: block;
+            position: relative;
+            background-color: #000000;
+            border-radius: 2px;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+        }
+        .thumbnail-link img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .thumbnail-link:hover img {
+            transform: scale(1.02);
+            opacity: 0.9;
+        }
+        .level-meta {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 6px 0;
+        }
+        .meta-item {
+            font-size: 20px;
+            line-height: 1.35;
+            color: #000000;
+        }
+        .meta-label {
+            font-weight: 700;
+            display: block;
+        }
+        .meta-value {
+            font-weight: 700;
+            display: block;
+            word-break: break-word;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-size: 18px;
+            color: #555555;
+        }
+        @media (max-width: 720px) {
+            .level-card {
+                padding: 20px;
+            }
+            .level-title {
+                font-size: 24px;
+            }
+            .level-body {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .thumbnail-link {
+                flex: none;
+                max-width: 100%;
+                width: 100%;
+            }
+            .level-meta {
+                gap: 14px;
+            }
+            .meta-item {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Demon List</h1>
+        <input type="text" id="searchInput" class="search-box" placeholder="맵 이름 검색...">
+    </div>
+
+    <div id="listContainer" class="list-container"></div>
+
+    <script>
+        const LEVELS = [
+            { name: "Amethyst (18.4)", tag: "", publisher: "KRKOREA", verifier: "KRKOREA", firstVictor: "KRKOREA", video: "" },
+            { name: "Level Easy (16.7)", tag: "", publisher: "KRKOREA", verifier: "KRKOREA", firstVictor: "KRKOREA", video: "" },
+            { name: "Hardest Clubstep (15.4)", tag: "", publisher: "KRKOREA", verifier: "KRKOREA", firstVictor: "KRKOREA", video: "" },
+            { name: "Tidal Wave (15.2)", tag: "", publisher: "KRKOREA", verifier: "KRKOREA", firstVictor: "KRKOREA", video: "" },
+            { name: "Acheron (15.1)", tag: "{Pre top1}", publisher: "KRKOREA", verifier: "KRKOREA", firstVictor: "KRKOREA", video: "" },
+            { name: "Thinking Space II (14.4)", tag: "{Pre top1}", publisher: "KRKOREA", verifier: "KRKOREA", firstVictor: "KRKOREA", video: "" },
+            { name: "Modern Monochrome (13.9)", tag: "", publisher: "KRKOREA", verifier: "KRKOREA", firstVictor: "KRKOREA", video: "" },
+            { name: "TOD (13.5)", tag: "", publisher: "KRKOREA", verifier: "KRKOREA", firstVictor: "KRKOREA", video: "" },
+            { name: "star victims (12.0)", tag: "", publisher: "KRKOREA", verifier: "KRKOREA", firstVictor: "KRKOREA", video: "" },
+            { name: "Silent Clubstep (11.8)", tag: "", publisher: "KRKOREA", verifier: "KRKOREA", firstVictor: "KRKOREA", video: "" },
+            { name: "Society (11.5)", tag: "", publisher: "KRKOREA", verifier: "KRKOREA", firstVictor: "KRKOREA", video: "" },
+            { name: "Nine Circles (11.15)", tag: "", publisher: "Zobros", verifier: "Zobros", firstVictor: "?", video: "" },
+            { name: "Shardscapes (11.12)", tag: "{Pre top1}", publisher: "KRKOREA", verifier: "KRKOREA", firstVictor: "KRKOREA", video: "" },
+            { name: "TOE V (11.1)", tag: "", publisher: "KRKOREA", verifier: "KRKOREA", firstVictor: "KRKOREA", video: "" },
+            { name: "AMETHYST WAVE (11.0)", tag: "", publisher: "KRKOREA", verifier: "KRKOREA", firstVictor: "KRKOREA", video: "" },
+            { name: "Solar Flare V (10.7)", tag: "", publisher: "KRKOREA", verifier: "KRKOREA", firstVictor: "KRKOREA", video: "" },
+            { name: "Fire (10.6)", tag: "", publisher: "KRKOREA", verifier: "KRKOREA", firstVictor: "KRKOREA", video: "" },
+            { name: "FLOW (9.9)", tag: "", publisher: "KRKOREA", verifier: "KRKOREA", firstVictor: "KRKOREA", video: "" },
+            { name: "Escape room (9.6)", tag: "", publisher: "KRKOREA", verifier: "KRKOREA", firstVictor: "KRKOREA", video: "" },
+            { name: "The Tidal Tower (9.3)", tag: "", publisher: "KRKOREA", verifier: "KRKOREA", firstVictor: "KRKOREA", video: "" },
+            { name: "Speed Of Light (8.4)", tag: "", publisher: "KRKOREA", verifier: "KRKOREA", firstVictor: "KRKOREA", video: "" },
+            { name: "Gold Temple (6.75)", tag: "", publisher: "Serponge", verifier: "Serponge", firstVictor: "?", video: "" },
+            { name: "MC (6.5)", tag: "", publisher: "KRKOREA", verifier: "KRKOREA", firstVictor: "KRKOREA", video: "" },
+            { name: "Final Fantasy (5.8)", tag: "", publisher: "KRKOREA", verifier: "KRKOREA", firstVictor: "KRKOREA", video: "" },
+            { name: "Wild West (4.95)", tag: "", publisher: "DanZmeN", verifier: "DanZmeN", firstVictor: "?", video: "" }
+        ];
+
+        function getYoutubeThumbnail(url) {
+            const fallback = "https://placehold.co";
+            if (!url) return fallback;
+            let videoId = "";
+            try {
+                if (url.includes("youtu.be/")) {
+                    videoId = url.split("youtu.be/")[1].split(/[?&#]/)[0];
+                } else if (url.includes("watch?v=")) {
+                    videoId = url.split("watch?v=")[1].split(/[?&#]/)[0];
+                } else if (url.includes("/shorts/")) {
+                    videoId = url.split("/shorts/")[1].split(/[?&#]/)[0];
+                } else if (url.includes("/embed/")) {
+                    videoId = url.split("/embed/")[1].split(/[?&#]/)[0];
+                }
+            } catch (e) {
+                return fallback;
+            }
+            if (!videoId) return fallback;
+            return `https://youtube.com{videoId}/maxresdefault.jpg`;
+        }
+
+        function getMedalBadge(rank) {
+            if (rank === 1) return "   [ 🥇 ]";
+            if (rank === 2) return "   [ 🥈 ]";
+            if (rank === 3) return "   [ 🥉 ]";
+            return "";
+        }
+
+        const indexedLevels = LEVELS.map((item, idx) => ({ ...item, rank: idx + 1 }));
+
+        function renderLevels(levels) {
+            const container = document.getElementById("listContainer");
+            if (levels.length === 0) {
+                container.innerHTML = `<div class="loading">일치하는 맵이 없습니다.</div>`;
+                return;
+            }
+
+            container.innerHTML = levels.map(item => {
+                const medal = getMedalBadge(item.rank);
+                const tag = item.tag ? ` ${item.tag}` : "";
+                const thumbUrl = getYoutubeThumbnail(item.video);
+                const linkAttrs = item.video
+                    ? `href="${item.video}" target="_blank" rel="noopener noreferrer"`
+                    : `href="javascript:void(0)"`;
+
+                return `
+                    <div class="level-card">
+                        <div class="level-title">#${item.rank} – ${item.name}${medal}${tag}</div>
+                        <div class="level-body">
+                            <a class="thumbnail-link" ${linkAttrs}>
+                                <img src="${thumbUrl}" alt="${item.name}" onerror="if(this.src.includes('maxresdefault')) this.src=this.src.replace('maxresdefault','hqdefault');">
+                            </a>
+                            <div class="level-meta">
+                                <div class="meta-item">
+                                    <span class="meta-label">Published by:</span>
