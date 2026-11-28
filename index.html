@@ -1,79 +1,283 @@
 <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=1024" />
-        <title>Your List Name</title>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRKOREA Demon List</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f4f5f7;
+            color: #111111;
+            padding: 30px 16px;
+        }
+        .header {
+            max-width: 960px;
+            margin: 0 auto 24px auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #111;
+        }
+        .search-box {
+            padding: 10px 14px;
+            font-size: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            width: 260px;
+            background: #fff;
+        }
+        .list-container {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .level-card {
+            background-color: #ffffff;
+            border: 1px solid #d0d7de;
+            border-radius: 6px;
+            padding: 28px 32px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+        .level-title {
+            font-size: 32px;
+            font-weight: 500;
+            color: #000000;
+            margin-bottom: 22px;
+            line-height: 1.3;
+            word-break: keep-all;
+        }
+        .level-body {
+            display: flex;
+            gap: 28px;
+            align-items: stretch;
+        }
+        .thumbnail-link {
+            flex: 0 0 64%;
+            max-width: 64%;
+            display: block;
+            position: relative;
+            background-color: #000;
+            border-radius: 2px;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+        }
+        .thumbnail-link img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .thumbnail-link:hover img {
+            transform: scale(1.02);
+            opacity: 0.9;
+        }
+        .level-meta {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 6px 0;
+        }
+        .meta-item {
+            font-size: 20px;
+            line-height: 1.35;
+            color: #000000;
+        }
+        .meta-label {
+            font-weight: 700;
+            display: block;
+        }
+        .meta-value {
+            font-weight: 700;
+            display: block;
+            word-break: break-word;
+        }
+        .loading, .error {
+            text-align: center;
+            padding: 40px;
+            font-size: 18px;
+            color: #555;
+        }
+        @media (max-width: 720px) {
+            .level-card {
+                padding: 20px;
+            }
+            .level-title {
+                font-size: 24px;
+            }
+            .level-body {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .thumbnail-link {
+                flex: none;
+                max-width: 100%;
+                width: 100%;
+            }
+            .level-meta {
+                gap: 14px;
+            }
+            .meta-item {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
 
-        <!-- Replace your server icon by uploading an image file named "list_icon.png"-->
-        <link rel="icon" href="/list_icon.png" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@500;700&display=swap"
-            rel="stylesheet"
-        />
-        <link rel="stylesheet" type="text/css" href="/css/reset.css" />
-        <link rel="stylesheet" type="text/css" href="/css/typography.css" />
-        <link rel="stylesheet" type="text/css" href="/css/main.css" />
-        <link rel="stylesheet" type="text/css" href="/css/pages/list.css" />
-        <link
-            rel="stylesheet"
-            type="text/css"
-            href="/css/pages/leaderboard.css"
-        />
-        <link rel="stylesheet" type="text/css" href="/css/pages/roulette.css" />
-        <link rel="stylesheet" type="text/css" href="/css/components/nav.css" />
-        <link rel="stylesheet" type="text/css" href="/css/components/btn.css" />
-        <link
-            rel="stylesheet"
-            type="text/css"
-            href="/css/components/tabs.css"
-        />
-        <script src="https://unpkg.com/vue@3.2.31/dist/vue.global.js"></script>
-        <script src="https://unpkg.com/vue-router@4.0.14/dist/vue-router.global.prod.js"></script>
-        <script type="module" src="/js/main.js"></script>
-    </head>
-    <body id="app">
-        <header :class="{ dark: store.dark }">
-            <div class="logo">
-                <h2>Sample List</h2>
-                <p>v1.0.0</p>
-            </div>
-            <nav class="nav">
-                <router-link class="nav__tab" to="/">
-                    <span class="type-label-lg">List</span>
-                </router-link>
-                <router-link class="nav__tab" to="/leaderboard">
-                    <span class="type-label-lg">Leaderboard</span>
-                </router-link>
-                <router-link class="nav__tab" to="/roulette">
-                    <span class="type-label-lg">Roulette</span>
-                </router-link>
-                <div class="nav__actions">
-                    <button
-                        class="nav__icon"
-                        @click.prevent="store.toggleDark()"
-                    >
-                        <img
-                            :src="store.dark ? '/assets/light.svg' : '/assets/dark.svg'"
-                            alt=""
-                        />
-                    </button>
-                    <!-- Replace the '#' with your discord server's invite-->
-                    <a class="nav__icon" href="#">
-                        <img src="/assets/discord.svg" alt="Discord Logo" />
-                    </a>
-                    <!-- List record submission form, add a link to replace the '#' when putting a link to your list submission form-->
-                    <a
-                        class="nav__cta type-label-lg"
-                        href="#"
-                        target="_blank"
-                        >Submit Record</a
-                    >
-                </div>
-            </nav>
-        </header>
-        <router-view :class="{ dark: store.dark }"></router-view>
-    </body>
+    <div class="header">
+        <h1>Demon List</h1>
+        <input type="text" id="searchInput" class="search-box" placeholder="맵 이름 검색...">
+    </div>
+
+    <div id="listContainer" class="list-container">
+        <div class="loading">리스트 데이터를 불러오는 중입니다...</div>
+    </div>
+
+    <script>
+        // {Pre top1} 태그가 자동으로 붙을 맵의 파일명 목록
+        const PRE_TOP1_SLUGS = new Set([
+            "shardscapes",
+            "acheron",
+            "thinking_space_ii"
+        ]);
+
+        // 유튜브 URL에서 영상 ID를 추출하여 고화질 썸네일 주소 반환
+        function getYoutubeThumbnail(url) {
+            if (!url) return "";
+            let videoId = "";
+            try {
+                if (url.includes("youtu.be/")) {
+                    videoId = url.split("youtu.be/")[1].split(/[?&#]/)[0];
+                } else if (url.includes("watch?v=")) {
+                    videoId = url.split("watch?v=")[1].split(/[?&#]/)[0];
+                } else if (url.includes("/shorts/")) {
+                    videoId = url.split("/shorts/")[1].split(/[?&#]/)[0];
+                } else if (url.includes("/embed/")) {
+                    videoId = url.split("/embed/")[1].split(/[?&#]/)[0];
+                }
+            } catch (e) {
+                return "";
+            }
+            if (!videoId || videoId === "영상ID") {
+                return "https://placeholder.com";
+            }
+            return `https://youtube.com{videoId}/maxresdefault.jpg`;
+        }
+
+        // 순위에 따른 메달 텍스트 반환
+        function getMedalBadge(rank) {
+            if (rank === 1) return " [ 🥇 ]";
+            if (rank === 2) return " [ 🥈 ]";
+            if (rank === 3) return " [ 🥉 ]";
+            return "";
+        }
+
+        // 기존 "Amethyst (GDDL 18.4)" 형식을 시안의 "Amethyst (18.4)" 형식으로 깔끔하게 변환
+        function formatDisplayName(rawName) {
+            return rawName.replace(/\(GDDL\s*([0-9.]+)\)/i, "($1)");
+        }
+
+        let allLevelsData = [];
+
+        function renderLevels(levels) {
+            const container = document.getElementById("listContainer");
+            if (levels.length === 0) {
+                container.innerHTML = `<div class="loading">일치하는 맵이 없습니다.</div>`;
+                return;
+            }
+
+            container.innerHTML = levels.map(item => {
+                const displayName = formatDisplayName(item.name || item.slug);
+                const medal = getMedalBadge(item.rank);
+                const tag = item.tag ? ` ${item.tag}` : (PRE_TOP1_SLUGS.has(item.slug) ? " {Pre top1}" : "");
+                const thumbUrl = getYoutubeThumbnail(item.verification);
+                const videoUrl = item.verification || "#";
+                const publisher = item.author || "KRKOREA";
+                const verifier = item.verifier || "KRKOREA";
+                const firstVictor = item.firstVictor 
+                    || (Array.isArray(item.records) && item.records.length > 0 ? item.records[0].user : "");
+
+                return `
+                    <div class="level-card">
+                        <div class="level-title">#${item.rank} – ${displayName}${medal}${tag}</div>
+                        <div class="level-body">
+                            <a class="thumbnail-link" href="${videoUrl}" target="_blank" rel="noopener noreferrer">
+                                <img src="${thumbUrl}" alt="${displayName}" onerror="this.src='https://youtube.com' + this.src.split('/vi/')[1]?.split('/')[0] + '/hqdefault.jpg'">
+                            </a>
+                            <div class="level-meta">
+                                <div class="meta-item">
+                                    <span class="meta-label">Published by:</span>
+                                    <span class="meta-value">${publisher}</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Verified by:</span>
+                                    <span class="meta-value">${verifier}</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">1st victor:</span>
+                                    <span class="meta-value">${firstVictor}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        async function initList() {
+            const container = document.getElementById("listContainer");
+            try {
+                const listRes = await fetch("./data/_list.json");
+                if (!listRes.ok) throw new Error("_list.json 파일을 찾을 수 없습니다.");
+                const slugs = await listRes.json();
+
+                const levelPromises = slugs.map(async (slug, idx) => {
+                    try {
+                        const res = await fetch(`./data/${slug}.json`);
+                        if (!res.ok) return { rank: idx + 1, slug, name: slug };
+                        const data = await res.json();
+                        return { rank: idx + 1, slug, ...data };
+                    } catch {
+                        return { rank: idx + 1, slug, name: slug };
+                    }
+                });
+
+                allLevelsData = await Promise.all(levelPromises);
+                renderLevels(allLevelsData);
+            } catch (err) {
+                container.innerHTML = `<div class="error">데이터를 불러오는 중 오류가 발생했습니다: ${err.message}</div>`;
+            }
+        }
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            const keyword = e.target.value.trim().toLowerCase();
+            if (!keyword) {
+                renderLevels(allLevelsData);
+                return;
+            }
+            const filtered = allLevelsData.filter(item =>
+                (item.name || item.slug).toLowerCase().includes(keyword)
+            );
+            renderLevels(filtered);
+        });
+
+        initList();
+    </script>
+</body>
 </html>
